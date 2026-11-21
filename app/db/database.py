@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.core.config import settings
 
 
-engine = create_async_engine(settings.database_url, echo=True)
+engine = create_async_engine(settings.database_url, echo=settings.sql_echo)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 # egnine is shared database engine
 # sessionlocal is the factory that creates engine

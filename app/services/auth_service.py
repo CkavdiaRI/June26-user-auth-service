@@ -46,3 +46,7 @@ class AuthService:
         if user is None:
             raise InvalidCredentialsError("Invalid or expired token.")
         return user
+
+    async def list_users(self) -> list[User]:
+        result = await self.db.scalars(select(User).order_by(User.id))
+        return list(result)

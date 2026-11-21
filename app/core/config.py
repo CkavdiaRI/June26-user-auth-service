@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str = Field(min_length=32)
     jwt_expire_minutes: int = 15
+    sql_echo : bool = False
 
 
 settings = Settings()

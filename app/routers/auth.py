@@ -1,17 +1,12 @@
-from fastapi import APIRouter, Depends
 from typing import Annotated
-from sqlalchemy.ext.asyncio import AsyncSession
+
+from fastapi import APIRouter, Depends
 from fastapi.security import OAuth2PasswordRequestForm
 
-
-from app.core.config import settings
-from app.db.database import get_db
+from app.core.security import get_auth_service, get_current_user
+from app.db.models import User
 from app.schemas.auth import Credentials, TokenOut, UserOut
 from app.services.auth_service import AuthService
-from app.services.jwt_service import JwtService
-from app.core.security import get_auth_service
-
-
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -20,16 +15,16 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 async def signup(data: Credentials, service: AuthService = Depends(get_auth_service)):
     return await service.signup(data)
 
-# @router.post("/login", response_model=TokenOut, summary="Login to your account")
-# async def login(data: Credentials, service: AuthService = Depends(get_auth_service)):
-#     token = await service.login(data)
-#     return {"access_token": token}
 
-@router.post("/login", response_model=TokenOut, summary="Login to your account")
+@router.post("/login", response_model=TokenOut, summary="Log in and get a token")
 async def login(
-    form : Annotated[OAuth2PasswordRequestForm, Depends()] ,
+    form: Annotated[OAuth2PasswordRequestForm, Depends()],
     service: AuthService = Depends(get_auth_service),
 ):
     token = await service.login(form.username, form.password)
     return {"access_token": token}
 
+
+@router.get("/validate-token", response_model=UserOut, summary="Is this token good? Who is it?")
+async def validate_token(user: User = Depends(get_current_user)):
+    return user

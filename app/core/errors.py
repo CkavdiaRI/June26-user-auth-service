@@ -7,3 +7,6 @@ class EmailTakenError(AppError):
 
 class InvalidCredentialsError(AppError):
     status_code = 401
+
+class ForbiddenError(AppError):
+    status_code = 403
