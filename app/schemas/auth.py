@@ -17,7 +17,7 @@ class Credentials(BaseModel):
 
 class UserOut(BaseModel):
     id: int
-    email: str
+    email: str | None
     role: Role
 
 

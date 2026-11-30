@@ -10,3 +10,7 @@ class InvalidCredentialsError(AppError):
 
 class ForbiddenError(AppError):
     status_code = 403
+
+class LoginFailedError(AppError):
+    status_code = 400
+    detail = "Login failed"

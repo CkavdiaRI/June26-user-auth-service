@@ -8,12 +8,13 @@ from app.db.database import get_db
 from app.db.models import Role, User
 from app.services.auth_service import AuthService
 from app.services.jwt_service import JwtService
+from app.services.social_login_service import SocialLoginService
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 
 def get_auth_service(db: AsyncSession = Depends(get_db)) -> AuthService:
-    jwt_service = JwtService(secret=settings.jwt_secret, expire_minutes=settings.jwt_expire_minutes)
+    jwt_service = JwtService(settings.jwt_expire_seconds, settings.jwt_issuer, settings.jwt_audience)
     return AuthService(db, jwt_service)
 
 
@@ -33,3 +34,9 @@ def require_role(*roles: Role):
         return user
 
     return check
+
+
+def get_social_login_service(
+    db: AsyncSession = Depends(get_db)
+) -> SocialLoginService:
+    return SocialLoginService(db)
